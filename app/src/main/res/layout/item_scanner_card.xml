@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp" android:clickable="true" android:focusable="true"
+    app:cardBackgroundColor="@color/search_bg" app:cardCornerRadius="12dp"
+    app:strokeColor="@color/search_stroke" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp">
+        <ImageView android:id="@+id/imgScannerItem" android:layout_width="68dp" android:layout_height="94dp"
+            android:scaleType="fitCenter" android:contentDescription="@null" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+            <TextView android:id="@+id/txtScannerItemName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/text_primary"
+                android:textSize="16sp" android:textStyle="bold" android:maxLines="2" />
+            <TextView android:id="@+id/txtScannerItemCode" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/text_secondary"
+                android:layout_marginTop="4dp" android:maxLines="2" />
+            <TextView android:id="@+id/txtScannerItemRarity" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/color_text_secondary"
+                android:layout_marginTop="4dp" android:maxLines="2" />
+            <TextView android:id="@+id/txtScannerItemPrices" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/green"
+                android:layout_marginTop="4dp" android:maxLines="3" android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
