@@ -9,6 +9,8 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.hefestsoft.poketcgdata.core.LocaleManager
+import com.hefestsoft.poketcgdata.core.AppPreferencesManager
+import com.hefestsoft.poketcgdata.domain.scanner.PriceSource
 import com.hefestsoft.poketcgdata.databinding.FragmentSettingBinding
 import com.hefestsoft.poketcgdata.presentation.viewsModels.SettingViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,6 +27,8 @@ class SettingFragment : Fragment() {
     @Inject
     lateinit var localeManager: LocaleManager
 
+    @Inject lateinit var preferences: AppPreferencesManager
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -37,9 +41,19 @@ class SettingFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupLanguagePicker()
+        setupPriceSourcePicker()
         setupObservers()
         binding.saveLanguageButton.setOnClickListener {
             viewModel.saveLanguage()
+        }
+    }
+
+    private fun setupPriceSourcePicker() {
+        val sources = PriceSource.entries
+        binding.priceSourceDropdown.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, sources.map { it.label }))
+        binding.priceSourceDropdown.setText(preferences.getPreferredPriceSource().label, false)
+        binding.priceSourceDropdown.setOnItemClickListener { _, _, position, _ ->
+            preferences.savePreferredPriceSource(sources[position])
         }
     }
 

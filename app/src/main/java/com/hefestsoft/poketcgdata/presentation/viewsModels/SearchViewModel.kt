@@ -32,6 +32,7 @@ class SearchViewModel @Inject constructor(
             resultsSearchCards.postValue(result.data)
         } catch (e: Exception){
             e.printStackTrace()
+            resultsSearchCards.postValue(emptyList())
         } finally {
             loadingSearchCard.postValue(false)
 

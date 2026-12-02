@@ -8,5 +8,6 @@ data class CardResumeDto(
     val rarity: String,
     val set: CardSetDto,
     val category: String,
+    val code: String? = null,
 )
 

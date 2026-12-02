@@ -22,7 +22,7 @@ import javax.inject.Singleton
 object RetrofitModule {
 
     @Provides
-    fun provideBaseUrl(): String = "https://tcg-api-0ply.onrender.com/"
+    fun provideBaseUrl(): String = "https://tcg-api-qnn8.onrender.com/"
 
     @Provides
     @Singleton

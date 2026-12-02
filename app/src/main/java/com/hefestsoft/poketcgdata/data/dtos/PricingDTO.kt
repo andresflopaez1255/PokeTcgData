@@ -2,12 +2,6 @@ package com.hefestsoft.poketcgdata.data.dtos
 
 import com.google.gson.annotations.SerializedName
 
-data class PricingDTO(
-    val cardmarket: CardMarketDto?,
-    val tcgplayer: TcgPlayerDto?,
-    val priceCharting: PriceChartingDto?
-)
-
 data class PriceChartingDto(
     val previousPrice: Double?,
     val currentPrice: Double?,
@@ -56,7 +50,8 @@ data class TcgPlayerDto(
     val holofoil: HolofoilDto?,
 
     @SerializedName("reverse-holofoil")
-    val reverseHolofoil: HolofoilDto?
+    val reverseHolofoil: HolofoilDto?,
+    val normal: HolofoilDto? = null
 )
 
 data class HolofoilDto(

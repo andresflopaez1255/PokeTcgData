@@ -1,8 +1,13 @@
 package com.hefestsoft.poketcgdata.presentation.fragments
 
 import android.annotation.SuppressLint
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -29,6 +34,13 @@ class HomeFragment : Fragment() {
     private val viewModel: SetsViewModels by viewModels()
     private lateinit var adapter: LastSetCardsListAdapter
     private lateinit var loadingManager: LoadingManager
+
+    private val cameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) openCardScanner()
+        else Toast.makeText(requireContext(), R.string.camera_permission_required, Toast.LENGTH_SHORT).show()
+    }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -73,6 +85,21 @@ class HomeFragment : Fragment() {
                 binding.searchInput.clearFocus()
                 val action = HomeFragmentDirections.actionHomeFragmentToSearchFragment()
                 findNavController().navigate(action)
+            }
+        }
+
+        binding.cameraIcon.setOnClickListener {
+            if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                openCardScanner()
+            } else {
+                cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+            }
+        }
+
+        childFragmentManager.setFragmentResultListener(CardScannerBottomSheet.REQUEST_KEY, viewLifecycleOwner) { _, result ->
+            val cardId = result.getString(CardScannerBottomSheet.RESULT_CARD_ID)
+            if (!cardId.isNullOrBlank()) {
+                findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToDetailFragment(cardId))
             }
         }
 
@@ -124,6 +151,17 @@ class HomeFragment : Fragment() {
 
             }
         }
+    }
+
+    private fun openCardScanner() {
+        if (childFragmentManager.findFragmentByTag("card_scanner") == null) {
+            CardScannerBottomSheet.newInstance().show(childFragmentManager, "card_scanner")
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
 

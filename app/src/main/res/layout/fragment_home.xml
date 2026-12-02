@@ -61,6 +61,16 @@
                 android:src="@drawable/ic_search"
                 app:tint="#80FFFFFF" />
 
+            <ImageButton
+                android:id="@+id/cameraIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end|center_vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/camera_scanner_title"
+                android:src="@drawable/ic_camera"
+                app:tint="#80FFFFFF" />
+
 
         </FrameLayout>
 

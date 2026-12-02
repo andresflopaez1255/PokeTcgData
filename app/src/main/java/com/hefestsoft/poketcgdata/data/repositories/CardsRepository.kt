@@ -37,8 +37,8 @@ class CardsRepository @Inject constructor(
             cardQuery.category,
             cardQuery.set,
             cardQuery.rarity,
-
-
+            cardQuery.page,
+            cardQuery.pageSize
         )
         return response
 

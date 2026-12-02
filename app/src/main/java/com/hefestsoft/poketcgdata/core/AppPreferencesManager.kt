@@ -5,6 +5,7 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 import androidx.core.content.edit
+import com.hefestsoft.poketcgdata.domain.scanner.PriceSource
 
 @Singleton
 class AppPreferencesManager @Inject constructor(
@@ -34,9 +35,19 @@ class AppPreferencesManager @Inject constructor(
         }
     }
 
+    fun getPreferredPriceSource(): PriceSource {
+        val saved = sharedPreferences.getString(KEY_PRICE_SOURCE, null)
+        return PriceSource.entries.firstOrNull { it.name == saved } ?: PriceSource.PRICE_CHARTING
+    }
+
+    fun savePreferredPriceSource(source: PriceSource) {
+        sharedPreferences.edit { putString(KEY_PRICE_SOURCE, source.name) }
+    }
+
     companion object {
         const val DEFAULT_LANGUAGE = "en"
         private const val KEY_DEVICE_ID = "device_id"
         private const val KEY_LANGUAGE = "language"
+        private const val KEY_PRICE_SOURCE = "preferred_price_source"
     }
 }

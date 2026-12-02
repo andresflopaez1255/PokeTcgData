@@ -87,7 +87,7 @@ class SearchFragment : Fragment() {
             triggerSearch(binding.searchInput.text?.toString().orEmpty())
         }
 
-        binding.filterIcon.setOnClickListener {
+      binding.filterIcon.setOnClickListener {
             SearchFiltersBottomSheet.newInstance(currentFilters)
                 .show(childFragmentManager, "search_filters")
         }
@@ -113,9 +113,10 @@ class SearchFragment : Fragment() {
             layoutManager = LinearLayoutManager(requireContext())
             this.adapter = this@SearchFragment.adapter
         }
-        viewModel.resultsSearchCards.observe(viewLifecycleOwner) {
-            adapter.cardsResults = it.toMutableList()
+        viewModel.resultsSearchCards.observe(viewLifecycleOwner) { results ->
+            adapter.cardsResults = results.toMutableList()
             adapter.notifyDataSetChanged()
+            binding.textResults.text = getString(R.string.textResults, results.size)
         }
 
         viewModel.loadingSearchCard.observe(viewLifecycleOwner) { loading ->
@@ -124,10 +125,14 @@ class SearchFragment : Fragment() {
             if (loading) {
                 binding.loading.loadingContainer.visibility = View.VISIBLE
                 binding.rvSearch.visibility = View.GONE
+                binding.layourtResult.visibility = View.INVISIBLE
                 loadingManager.startLoading(loadingMessages)
             } else {
                 binding.loading.loadingContainer.visibility = View.GONE
                 binding.rvSearch.visibility = View.VISIBLE
+                val count = viewModel.resultsSearchCards.value?.size ?: 0
+                binding.textResults.text = getString(R.string.textResults, count)
+                binding.layourtResult.visibility = View.VISIBLE
                 loadingManager.stopLoading()
             }
         }
@@ -141,16 +146,21 @@ class SearchFragment : Fragment() {
 
     @SuppressLint("NotifyDataSetChanged")
     private fun triggerSearch(query: String) {
-        val trimmedQuery = query.trim()
+        val trimmedQuery = query.trim().removePrefix("#").trim()
         if (trimmedQuery.isBlank() && !currentFilters.hasApiFilters()) {
             adapter.cardsResults = mutableListOf()
             adapter.notifyDataSetChanged()
+            binding.textResults.text = ""
+            binding.layourtResult.visibility = View.INVISIBLE
             return
         }
 
-        if (trimmedQuery.length < 3 && !currentFilters.hasApiFilters()) {
+        val isNumericCode = trimmedQuery.length >= 2 && trimmedQuery.all { it.isDigit() }
+        if (trimmedQuery.length < 3 && !isNumericCode && !currentFilters.hasApiFilters()) {
             adapter.cardsResults = mutableListOf()
             adapter.notifyDataSetChanged()
+            binding.textResults.text = ""
+            binding.layourtResult.visibility = View.INVISIBLE
             return
         }
 
@@ -169,4 +179,5 @@ class SearchFragment : Fragment() {
             viewModel.searchCard(cardQuery)
         }
     }
+
 }
