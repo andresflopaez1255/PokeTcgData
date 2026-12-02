@@ -95,7 +95,6 @@
     <string name="camera_unavailable">No se pudo iniciar la cámara</string>
     <string name="camera_scanner_choose_candidate">Elige la carta correcta</string>
     <string name="camera_scanner_network_error">No se pudieron buscar cartas. Revisa tu conexión e inténtalo de nuevo.</string>
-    <string name="camera_scanner_pilot_notice">Sugerencias de texto y del piloto visual (20 cartas). Verifica la edición antes de elegir.</string>
     <string name="camera_scanner_enter_code">Ingresar número de carta</string>
     <string name="camera_scanner_code_invalid">Escribe un número como 217/197</string>
     <string name="camera_scanner_number_mode">Escanear número de cerca</string>

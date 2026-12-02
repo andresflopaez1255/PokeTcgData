@@ -58,10 +58,6 @@ android {
         jvmTarget = "11"
     }
 
-    androidResources {
-        noCompress += "tflite"
-    }
-
     buildFeatures {
         viewBinding = true
     }
@@ -130,8 +126,6 @@ dependencies {
     // firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
-
-    implementation("com.google.mediapipe:tasks-vision:0.10.26")
 
     // CameraX & ML Kit Text Recognition
     implementation(libs.androidx.camera.core)

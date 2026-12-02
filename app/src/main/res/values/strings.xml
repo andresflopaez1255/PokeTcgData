@@ -99,7 +99,6 @@
 
     <string name="camera_scanner_choose_candidate">Choose the matching card</string>
     <string name="camera_scanner_network_error">Could not search cards. Check your connection and try again.</string>
-    <string name="camera_scanner_pilot_notice">Text and visual pilot suggestions (20 cards). Verify the edition before selecting.</string>
     <string name="camera_scanner_enter_code">Enter card number</string>
     <string name="camera_scanner_code_invalid">Enter a number such as 217/197</string>
     <string name="camera_scanner_number_mode">Scan number up close</string>
